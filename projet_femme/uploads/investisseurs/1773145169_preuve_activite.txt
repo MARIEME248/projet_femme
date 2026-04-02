@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet Femme | Entrepreneure Courageuse</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ci-orange: #FF8200;
+            --ci-green: #009E49;
+            --soft-bg: #fff5f2;
+            --text-dark: #2d3436;
+        }
+
+        body { font-family: 'Poppins', sans-serif; color: var(--text-dark); background-color: #fff; }
+
+        /* Navbar */
+        .navbar { background: white; border: none; padding: 1.5rem 0; }
+        .nav-link { color: #555; font-weight: 500; margin: 0 10px; }
+        .btn-outline-custom { border: 1px solid #ddd; border-radius: 50px; padding: 8px 25px; }
+
+        /* Hero Section (Basée sur l'image) */
+        .hero-section { padding: 60px 0; }
+        .hero-title { font-size: 3.5rem; font-weight: 700; line-height: 1.2; }
+        .hero-title span { border-bottom: 4px solid var(--ci-orange); }
+        .hero-image-container img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 20px 20px 0px var(--soft-bg);
+        }
+        .btn-inspiration {
+            background-color: var(--ci-green);
+            color: white;
+            border-radius: 50px;
+            padding: 12px 35px;
+            font-weight: 600;
+            margin-top: 25px;
+            border: none;
+        }
+
+        /* Bandeau Avantages (Rose) */
+        .benefit-bar {
+            background-color: #fff0eb;
+            padding: 40px 0;
+            margin-top: 30px;
+            border-radius: 5px;
+        }
+        .benefit-title { color: var(--ci-orange); font-weight: 700; font-size: 1.8rem; }
+
+        /* Section Inscription */
+        .form-container { background: white; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.08); padding: 40px; margin-top: -30px; }
+        .bank-info { background: #fdf2e9; border: 1px dashed var(--ci-orange); padding: 20px; border-radius: 10px; }
+        
+        .form-label { font-weight: 600; font-size: 0.9rem; margin-top: 15px; }
+
+        footer { background: #f8f9fa; padding: 40px 0; margin-top: 80px; border-top: 1px solid #eee; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="#"><img src="uploads/logo.ministere.png" height="50"></a>
+        <div class="collapse navbar-collapse justify-content-center">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="#">Accueil</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">À Propos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Projets</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Formations</a></li>
+            </ul>
+        </div>
+        <div>
+            <a href="#inscription" class="btn btn-outline-custom me-2">Inscription</a>
+            <a href="connexion.php" class="btn btn-outline-custom">Connexion</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 hero-image-container">
+                <img src="uploads/entrepreneures_travail.jpg" alt="Femmes au travail">
+            </div>
+            <div class="col-lg-6 ps-lg-5">
+                <h1 class="hero-title">
+                    Femme Dynamique<br>
+                    <span>Entrepreneuse</span><br>
+                    Courageuse<br>
+                    Déterminée
+                </h1>
+                <p class="text-muted mt-4 lead">
+                    Bienvenue sur la plateforme qui représente, valorise et accompagne la femme entrepreneuse dans son activité afin d'atteindre ses objectifs tout en étant très professionnelle.
+                </p>
+                <button class="btn btn-inspiration">Besoin D'inspiration ?</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="benefit-bar">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <p class="mb-1 fw-bold">Je M'inscris Pour Gagner Quoi 😉 ?</p>
+                <h2 class="benefit-title">Un accompagnement</h2>
+            </div>
+            <div class="col-md-6 d-flex align-items-center">
+                <p class="text-muted small mb-0">
+                    Cette plateforme, mise en place par le Ministère de la Femme, de la Famille et de l'Enfant, est dédiée aux femmes entrepreneures de Côte d'Ivoire pour faciliter l'accès au crédit et aux marchés.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="inscription" class="py-5" style="background-color: #fcfcfc;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Formulaire d'Inscription</h2>
+            <div class="btn-group mt-3">
+                <button class="btn btn-success px-4" onclick="showForm('ent')">Compte Entrepreneure</button>
+                <button class="btn btn-warning px-4 text-white" onclick="showForm('inv')">Compte Investisseur</button>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 form-container">
+                
+                <div id="form-ent">
+                    <form action="traitement.php" method="POST" enctype="multipart/form-data">
+                        <h5 class="text-success border-bottom pb-2">📂 Justificatifs d'Identité</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label">Nom Complet</label>
+                                <input type="text" name="nom" class="form-control" placeholder="Nom et Prénoms" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Pièce d'Identité (CNI/Passeport)</label>
+                                <input type="file" name="doc_id" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <h5 class="text-success border-bottom pb-2 mt-4">💳 Coordonnées Bancaires (RIB)</h5>
+                        <div class="bank-info mt-3">
+                            <label class="form-label">Numéro de compte (RIB 24 chiffres)</label>
+                            <input type="text" name="rib" class="form-control mb-3" placeholder="CI00 0000 0000 0000 0000 0000">
+                            
+                            <label class="form-label">Télécharger le RIB officiel (PDF/Image)</label>
+                            <input type="file" name="doc_rib" class="form-control">
+                            <p class="text-muted small mt-2">Votre RIB est nécessaire pour recevoir les aides financières du Ministère.</p>
+                        </div>
+
+                        <button type="submit" class="btn btn-inspiration w-100 mt-4">CRÉER MON COMPTE</button>
+                    </form>
+                </div>
+
+                <div id="form-inv" class="d-none">
+                    <form action="traitement.php" method="POST" enctype="multipart/form-data">
+                        <h5 class="text-warning border-bottom pb-2">🛡️ Dossier Partenaire</h5>
+                        <label class="form-label">Nom de l'Organisation</label>
+                        <input type="text" name="organisation" class="form-control mb-3" required>
+                        
+                        <label class="form-label">Agrément / Preuve de capacité financière (PDF)</label>
+                        <input type="file" name="doc_agrement" class="form-control mb-4" required>
+                        
+                        <button type="submit" class="btn btn-warning text-white w-100 py-2 rounded-pill fw-bold">S'INSCRIRE COMME INVESTISSEUR</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="text-center">
+    <div class="container">
+        <p class="mb-0">© 2026 Ministère de la Femme, de la Famille et de l'Enfant - République de Côte d'Ivoire</p>
+    </div>
+</footer>
+
+<script>
+    function showForm(type) {
+        if(type === 'ent') {
+            document.getElementById('form-ent').classList.remove('d-none');
+            document.getElementById('form-inv').classList.add('d-none');
+        } else {
+            document.getElementById('form-ent').classList.add('d-none');
+            document.getElementById('form-inv').classList.remove('d-none');
+        }
+    }
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+<?php
+session_start();
+require "config.php";
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $email = trim($_POST['email']);
+    $password = $_POST['password'];
+
+    // --- 1. TEST CHEZ LES ENTREPRENEURES ---
+    $req = $conn->prepare("SELECT * FROM entrepreneures WHERE email = ?");
+    $req->bind_param("s", $email);
+    $req->execute();
+    $res = $req->get_result();
+    $user = $res->fetch_assoc();
+
+    if ($user && $password === $user['password']) { // Utilise password_verify si haché
+        if (strtolower($user['statut']) === 'valide') {
+            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['role'] = 'entrepreneure';
+            header("Location: dashboard_entrepreneure.php");
+            exit();
+        } else { $erreur = "Votre compte entrepreneure est en attente de validation."; }
+    }
+
+    // --- 2. TEST CHEZ LES INVESTISSEURS ---
+    $req = $conn->prepare("SELECT * FROM investisseurs WHERE email = ?");
+    $req->bind_param("s", $email);
+    $req->execute();
+    $res = $req->get_result();
+    $user = $res->fetch_assoc();
+
+    if ($user && $password === $user['password']) {
+        if (strtolower($user['statut']) === 'valide') {
+            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['role'] = 'investisseur';
+            header("Location: dashboard_investisseur.php");
+            exit();
+        } else { $erreur = "Votre compte investisseur n'est pas encore validé."; }
+    }
+
+  // --- 3. TEST CHEZ LES ADMINISTRATEURS ---
+// On change 'admins' par 'administrateurs' (sans le 's' à la fin si c'est ton cas)
+$req = $conn->prepare("SELECT * FROM administrateurs WHERE email = ?"); 
+$req->bind_param("s", $email);
+$req->execute();
+$res = $req->get_result();
+$user = $res->fetch_assoc();
+
+if ($user && $password === $user['password']) {
+    $_SESSION['user_id'] = $user['id'];
+    $_SESSION['role'] = 'admin';
+    header("Location: dashboard_admin.php");
+    exit();
+}
+
+    $erreur = "Email ou mot de passe incorrect.";
+}
+?>
+
+  
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion | Ivoire Féminin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f4f7f6; height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .login-card { width: 100%; max-width: 400px; padding: 30px; border-radius: 15px; border: none; }
+        .btn-primary { background-color: #009E60; border: none; }
+        .btn-primary:hover { background-color: #007d4c; }
+    </style>
+</head>
+<body>
+
+<div class="card login-card shadow">
+    <div class="text-center mb-4">
+        <h3 class="fw-bold">Connexion</h3>
+        <p class="text-muted small">Espace Admin & Entrepreneure</p>
+    </div>
+
+    <?php if(!empty($erreur)): ?>
+        <div class="alert alert-danger py-2 small text-center"><?= $erreur ?></div>
+    <?php endif; ?>
+
+    <form method="POST" action="">
+        <div class="mb-3">
+            <label class="form-label small fw-bold">Email</label>
+            <input type="email" name="email" class="form-control" placeholder="exemple@mail.com" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label small fw-bold">Mot de passe</label>
+            <input type="password" name="password" class="form-control" placeholder="********" required>
+        </div>
+
+        <button type="submit" name="clic_connexion" class="btn btn-primary w-100 fw-bold">
+            SE CONNECTER
+        </button>
+    </form>
+
+    <div class="text-center mt-4">
+        <a href="index.php" class="text-decoration-none small text-muted">Retour à l'accueil</a>
+    </div>
+</div>
+
+</body>
+</html>
